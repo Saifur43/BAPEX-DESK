@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import {openDB} from './database.mjs'
-import {collect} from './source.mjs'
+import {collect,pdfBytes} from './source.mjs'
+import {parse} from './parse.mjs'
+import assert from 'node:assert/strict'
 import seed from './data.json' with {type:'json'}
 const db=openDB(':memory:')
 db.add(seed)
@@ -8,6 +10,13 @@ if(process.argv.includes('--sync')){
  const result=await collect(db)
  console.log(result)
  if(result.errors.length)throw Error('One or more PDFs failed validation. Previous deployment retained.')
+ if(process.env.GITHUB_EVENT_NAME==='workflow_dispatch'){
+  const latest=db.all().at(-1)
+  const [day,url]=latest
+  const parsed=await parse(await pdfBytes(url),url,day)
+  assert.deepEqual(parsed,latest,'Latest report differs from the archive. Check for a revised PDF.')
+  console.log('Verified latest PDF and all field values for',day)
+ }
  if(result.added)fs.writeFileSync('data.json',JSON.stringify(db.all()))
 }
 fs.mkdirSync('public',{recursive:true})

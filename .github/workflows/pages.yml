@@ -32,6 +32,8 @@ jobs:
         run: node build.mjs
       - name: Update verified reports
         if: github.event_name != 'push'
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/sectigo-dv-r36.pem
         run: node build.mjs --sync
       - name: Save validated public data
         run: |

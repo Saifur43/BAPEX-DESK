@@ -12,6 +12,8 @@ GitHub Pages serves a public archive, including a downloadable SQLite database. 
 
 Only reports successfully verified by the automated collector are published. Manual browser imports stay in that browser and are excluded from the published backup. Export them to CSV for an independent copy. The workflow needs access to the source site and PDF storage from its runner. A changed format or an unreachable source may block automatic updates. Rerun after resolving the failure.
 
+Manual workflow runs also reprocess the latest archived PDF and compare every field with the saved record. The collector supplies the public Sectigo DV R36 intermediate certificate to Node because the reports host can omit it. TLS verification remains enabled.
+
 ## Data
 
 - reports contains the published total, domestic gas, R-LNG and source URL for each report date.
