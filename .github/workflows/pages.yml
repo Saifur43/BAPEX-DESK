@@ -1,0 +1,50 @@
+name: BAPEX DESK
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,7,12 * * *'
+  push:
+    branches: [main]
+concurrency:
+  group: daily-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install PDF text dependencies
+        if: github.event_name != 'push'
+        run: npm install --ignore-scripts --no-save --no-audit --no-fund @napi-rs/canvas@0.1.100
+      - name: Build from verified archive
+        if: github.event_name == 'push'
+        run: node build.mjs
+      - name: Update verified reports
+        if: github.event_name != 'push'
+        run: node build.mjs --sync
+      - name: Save validated public data
+        run: |
+          if ! git diff --quiet -- data.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json
+            git commit -m "Add daily Petrobangla production"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy

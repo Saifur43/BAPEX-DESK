@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import {openDB} from './database.mjs'
+import {collect} from './source.mjs'
+import seed from './data.json' with {type:'json'}
+const db=openDB(':memory:')
+db.add(seed)
+if(process.argv.includes('--sync')){
+ const result=await collect(db)
+ console.log(result)
+ if(result.errors.length)throw Error('One or more PDFs failed validation. Previous deployment retained.')
+ if(result.added)fs.writeFileSync('data.json',JSON.stringify(db.all()))
+}
+fs.mkdirSync('public',{recursive:true})
+for(const f of ['data.json','app.mjs','style.css','parse.mjs','analysis.mjs','pdf.min.mjs','pdf.worker.min.mjs','LICENSE']){
+ fs.copyFileSync(f,'public/'+f)
+}
+const html=fs.readFileSync('index.html','utf8').replace('<html lang','<html data-static lang').replace('Independent dashboard','Imports are stored in this browser only. Independent dashboard')
+fs.writeFileSync('public/index.html',html)
+db.db.exec("VACUUM INTO 'public/BAPEX.sqlite.new'")
+db.db.close()
+fs.renameSync('public/BAPEX.sqlite.new','public/BAPEX.sqlite')
