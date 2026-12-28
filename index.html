@@ -1,6 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAPEX DESK • Bangladesh</title><link rel="stylesheet" href="./style.css">
-<header><nav><strong><svg width="34" height="38" viewBox="0 0 34 38"><path fill="#008271" d="M15 1C20 14 0 13 2 26a15 15 0 0 0 30-4C31 12 23 6 15 1"/><path fill="white" d="M11 35C4 27 19 24 18 14Q31 30 17 36Z"/></svg>BAPEX DESK</strong><button id="overview" class="active">Overview</button><button id="analysis">Declines</button><button id="archive">Reports</button><button id="sync" class="solid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>Check for reports</button></nav></header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAPEX DESK • Bangladesh</title><link rel="stylesheet" href="./style.css?v=2">
+<header><nav><strong><svg width="34" height="38" viewBox="0 0 34 38"><path fill="#008271" d="M15 1C20 14 0 13 2 26a15 15 0 0 0 30-4C31 12 23 6 15 1"/><path fill="white" d="M11 35C4 27 19 24 18 14Q31 30 17 36Z"/></svg>BAPEX DESK</strong><button id="overview" class="active">Overview</button><button id="multi">Compare</button><button id="analysis">Declines</button><button id="archive">Reports</button><button id="alerts">Alerts <span id="badge"></span></button><button id="sync" class="solid"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4v6h-6M4 20v-6h6M20 10a8 8 0 0 0-15-2M4 14a8 8 0 0 0 15 2"/></svg>Check for reports</button></nav></header>
 <main><div class="row title"><div><h1 id="title">Gas production</h1><div id="status" role="status">Loading production reports…</div></div><div class="row tools"><select id="op" aria-label="Operator"><option value="">All operators</option></select><select id="date" aria-label="Report end date"></select><button id="upload">Import PDF</button><input hidden id="file" type="file" multiple accept=".pdf"><button id="download">Export CSV</button></div></div>
+<section id="overlay" hidden><article>
+<div class="row"><h2>Field comparison</h2><div class="row"><select id="measure" aria-label="Comparison measure"><option>Gas (MMCFD)</option><option>MMCFD per well</option><option>Change since start (%)</option></select><select id="span" aria-label="Chart range"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option><option value="0">All dates</option></select></div></div>
+<p>Select up to five fields. Missing readings and zero-well ratios appear as gaps.</p>
+<div id="pick"></div><div id="overlayPlot"></div><div id="legend"></div></article></section>
+<section id="notifications" hidden><article>
+<div class="row"><h2>Daily production alerts</h2><div class="row"><label>Drop of at least <select id="threshold"><option>2%</option><option>5%</option><option>10%</option><option>20%</option></select></label><button id="notify"></button></div></div>
+<p id="notice"></p><p id="feed">For alerts with the dashboard closed, subscribe to the <a href="./alerts.xml" target="_blank" rel="noopener">5% daily alert feed</a> in an Atom reader. The feed covers all operators.</p><p id="alertDetail"></p><div id="events" class="scroll"></div></article></section>
 <section id="dash"><div id="cards"></div>
 <div class="plots"><article><div class="row"><h2>Production trend</h2><div id="period"><button>7D</button><button class="on">30D</button><button>90D</button><button>All</button></div></div>
 <div class="row labels"><select id="metric" aria-label="Choose production series"><option>Domestic gas</option><option>R-LNG</option><option>Condensate</option></select><span id="unit"></span></div>
@@ -12,8 +19,16 @@
 <label>Flag drops ≥ <select id="limit"><option>2%</option><option selected>5%</option><option>10%</option><option>20%</option></select></label></div></div>
 <p id="dates"></p><div id="comparison"></div></article></section>
 <section id="storage" hidden>
-<article><div class="row"><h2 id="dbstate">Report storage</h2></div>
+<article id="management">
+<div class="row"><h2>Management reports</h2><div class="row tools">
+<select id="frequency" aria-label="Report frequency"><option>Daily</option><option selected>Monthly</option><option>Yearly</option></select>
+<select id="cycle" aria-label="Summary period"></select>
+<button class="solid" id="excel">Excel</button><button id="pdf">PDF</button></div></div>
+<p id="reportNote"></p><div id="figures"></div>
+<div id="history" class="scroll"></div>
+<p id="basis"></p><p role="status" id="exportStatus"></p></article>
+<article><div class="row"><h2 id="dbstate">Report archive</h2></div>
 <p id="stats"></p><p id="missing"></p><div class="row dates"><label>From <input type="date" id="from"></label><label>Through <input type="date" id="to"></label><button id="reset">Clear dates</button></div></article></section>
-<article><div class="row"><h2 id="heading">Field breakdown</h2><input id="search" placeholder="Search fields or operators" type="search" aria-label="Filter table"></div><div class="scroll"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div></article>
+<article id="grid"><div class="row"><h2 id="heading">Field breakdown</h2><input id="search" placeholder="Search fields or operators" type="search" aria-label="Filter table"></div><div class="scroll"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div></article>
 <footer><a href="https://petrobangla.org.bd/pages/reports" target="_blank" rel="noopener">Petrobangla daily reports</a> · Section I · Dates are period ends at 08:00 Bangladesh time. Domestic gas excludes imported R-LNG. Charts use available report dates. Select a field to see its trend. Independent dashboard using public data.</footer></main>
-<script type="module" src="./app.mjs"></script></html>
+<script type="module" src="./app.mjs?v=2"></script></html>

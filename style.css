@@ -18,4 +18,18 @@ td .track{display:inline-block;width:74px;vertical-align:middle;background:#edf1
 .card b{font-size:clamp(22px,2.25vw,30px)}
 @media(max-width:1000px){nav{gap:8px}nav button{padding-inline:9px}#comparison{grid-template-columns:1fr 1fr}.card svg{width:25%;bottom:18px}}
 @media(max-width:780px){nav{flex-wrap:wrap;height:auto;padding:13px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}nav strong{grid-column:span 2;margin:0}nav button:not(.solid){order:3;height:42px}.solid{padding:9px;white-space:nowrap}#comparison{gap:6px}#comparison>div{padding:10px}#comparison b{font-size:20px}.tools select{max-width:100%}#op,#date{flex:1}#metric{max-width:100%}.card svg{display:none}#status{line-height:1.5}}
+#alerts{display:flex;align-items:center;gap:6px}#badge:not(:empty){padding:2px 6px;border-radius:10px;background:#ffebdc;color:#9d3f14;font-size:12px}
+#overlay,#notifications,#management{margin-bottom:18px}#pick,#legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#pick button{font-size:13px;padding:7px 10px;border-radius:20px}#pick [aria-pressed=true]{background:var(--c);border-color:var(--c);color:white}
+#overlayPlot{margin:24px 0 0;position:relative;touch-action:pan-y}#overlayPlot svg{width:100%;display:block;overflow:visible}
+#legend span{font-size:14px;border-left:4px solid var(--c);padding:2px 10px}
+#history,#events{max-height:400px}#history th,#events th{position:sticky;top:0;z-index:1}
+#history tr.selected{background:#e2f6f2}#notifications p,#reportNote,#basis{line-height:1.6}
+#figures{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+#figures>div{padding:16px;border-radius:10px;background:#eff6f6;font-size:14px}#figures b{display:block;font-size:23px;margin-top:7px}
+#alertDetail,#exportStatus{font-weight:600;color:#8e3815}
+@media(min-width:781px){nav{gap:6px}nav button{padding:10px}nav strong{margin:0}#sync{margin-left:auto}}
+@media(max-width:930px){nav{display:flex;flex-wrap:wrap;height:auto;padding:14px 0 0;gap:6px}nav button:not(.solid){order:3;height:42px;padding:6px 8px}#sync{margin-left:auto}nav:after{content:'';flex-basis:100%;order:2;height:0}#figures{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){nav{gap:2px;justify-content:space-between}nav strong{font-size:17px}nav button:not(.solid){font-size:13px;padding:4px}#sync{font-size:12px;padding:8px;gap:4px}#figures b{font-size:18px}#figures>div{padding:10px}#legend{flex-direction:column}#pick{max-height:155px;overflow:auto}#pick button{font-size:12px}#management .tools{justify-content:start}#excel{margin:0}}
+
 

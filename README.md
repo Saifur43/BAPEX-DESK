@@ -21,3 +21,12 @@ Manual workflow runs also reprocess the latest archived PDF and compare every fi
 - published_daily uses operator subtotals where printed. operator_daily sums the individual field values.
 - reconciliation compares rounded field values with daily domestic gas and well totals.
 - Declines compares consecutive groups of available reports and ranks gas changes in MMCFD. The percentage alert threshold is adjustable. A flag prompts investigation and does not identify a physical cause.
+
+## Dashboard tools
+
+- Compare up to five fields by output, gas per producing well or percentage change from the start of the chart.
+- Reports groups the available observations by day, month or calendar year. Select an operator and a period, then export an Excel workbook or two-page PDF. The daily archive CSV covers all operators and follows its own date filters.
+- Growth uses average daily gas compared with the previous calendar period. Partial periods use the available days. Per-well productivity divides summed daily gas by summed producing wells. Zero denominators and missing comparison periods are unavailable.
+- Alerts show drops between consecutive calendar days at the selected threshold. Optional browser notifications require permission and a running page. The [Atom feed](https://saifur43.github.io/BAPEX-DESK/alerts.xml) includes the latest 30 alert dates for all fields and domestic totals at 5% or more. Readers can subscribe independently of the dashboard.
+- Browser exports use ExcelJS and jsPDF. Their licenses and the PDF.js license accompany the site.
+
