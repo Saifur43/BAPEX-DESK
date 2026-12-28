@@ -11,7 +11,7 @@ label{font-size:14px;color:#385569}
 .dates input{width:auto;margin-left:8px}
 .warning{background:#fff3e8;color:#a34020;font-size:13px;padding:3px 8px;border-radius:5px}
 #stats,#missing,#dates{line-height:1.6}
-#backup{font-size:14px;font-weight:600}
+
 td .track{display:inline-block;width:74px;vertical-align:middle;background:#edf1f3;margin-right:8px;border-radius:6px;overflow:hidden}
 .track i{display:block;height:7px}
 #op{background-color:#f0faf6;border-color:#afcec6;color:#006956}

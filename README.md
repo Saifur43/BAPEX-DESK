@@ -8,9 +8,9 @@ Independent production dashboard based on [Petrobangla Section I](https://petrob
 
 The scheduled workflow checks Petrobangla at 09:17, 13:17 and 18:17 Bangladesh time. GitHub may delay scheduled runs. Use **Actions → BAPEX DESK → Run workflow** for an extra check. Pushing code rebuilds the site from the last verified archive.
 
-GitHub Pages serves a public archive, including a downloadable SQLite database. Keep local imports, private files and credentials out of the repository. GitHub may pause schedules after 60 days of repository inactivity.
+GitHub Pages serves a public archive of verified production figures. Keep local imports, private files and credentials out of the repository. GitHub may pause schedules after 60 days of repository inactivity.
 
-Only reports successfully verified by the automated collector are published. Manual browser imports stay in that browser and are excluded from the published backup. Export them to CSV for an independent copy. The workflow needs access to the source site and PDF storage from its runner. A changed format or an unreachable source may block automatic updates. Rerun after resolving the failure.
+Only reports successfully verified by the automated collector are published. Manual browser imports stay in that browser. Export them to CSV for an independent copy. The workflow needs access to the source site and PDF storage from its runner. A changed format or an unreachable source may block automatic updates. Rerun after resolving the failure.
 
 Manual workflow runs also reprocess the latest archived PDF and compare every field with the saved record. The collector supplies the public Sectigo DV R36 intermediate certificate to Node because the reports host can omit it. TLS verification remains enabled.
 

@@ -25,6 +25,5 @@ for(const f of ['data.json','app.mjs','style.css','parse.mjs','analysis.mjs','pd
 }
 const html=fs.readFileSync('index.html','utf8').replace('<html lang','<html data-static lang').replace('Independent dashboard','Imports are stored in this browser only. Independent dashboard')
 fs.writeFileSync('public/index.html',html)
-db.db.exec("VACUUM INTO 'public/BAPEX.sqlite.new'")
+
 db.db.close()
-fs.renameSync('public/BAPEX.sqlite.new','public/BAPEX.sqlite')

@@ -65,9 +65,8 @@ $('search').placeholder=reports?'Search date (YYYY-MM-DD)':'Search fields or ope
 if(reports){
  const gaps=missing(rows)
  $('dbstate').textContent=staticSite?'Published data':cloud?'SQLite database':'Browser copy'
- $('backup').hidden=!staticSite&&!cloud
  $('stats').textContent=rows.length+' reports · '+rows.reduce((s,r)=>s+Object.keys(r[2]).length,0).toLocaleString('en-US')+' field records · '+date(rows[0][0])+' to '+date(rows.at(-1)[0])
- $('missing').textContent=(gaps.length?'Missing dates ('+gaps.length+')  '+gaps.slice(0,8).map(date).join(', ')+(gaps.length>8?' …':''):'No gaps between first and last report.')+(staticSite?' The published backup excludes browser imports.':'')+(pending.length?' '+pending.length+' additional reports stored only in this browser.':'')
+ $('missing').textContent=(gaps.length?'Missing dates ('+gaps.length+')  '+gaps.slice(0,8).map(date).join(', ')+(gaps.length>8?' …':''):'No gaps between first and last report.')+(pending.length?' '+pending.length+' additional reports stored only in this browser.':'')
 }else if(analysis){
  const size=+$('window').value,limit=parseInt($('limit').value)
  result=compare(history,op,size)
