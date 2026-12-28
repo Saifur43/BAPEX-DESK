@@ -79,6 +79,11 @@ export function management(rows,op){
  if(history.some(p=>p.key===old))$('cycle').value=old
  report()
 }
+function clearExport(){
+ const a=$('exportStatus').querySelector('a')
+ if(a)URL.revokeObjectURL(a.href)
+ $('exportStatus').replaceChildren()
+}
 function report(){
  summary=history.find(p=>p.key===$('cycle').value)
  detail=breakdown(summary,history.find(p=>p.key===prior(summary.key)))
@@ -87,25 +92,27 @@ function report(){
  $('figures').innerHTML=[['Avg gas · MMCFD',fmt(p.gas)],['Growth vs prior period',pct(p.change)],['MMCFD per well',fmt(p.prod,2)],['Condensate · BBLD',fmt(p.cond)]].map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')
  $('history').innerHTML=table(['Period','Days','Avg gas · MMCFD','Growth','Avg wells','MMCFD / well','Avg BBLD'],history.map(v=>tr(['<button class="link" data-period="'+v.key+'">'+label(v.key)+'</button>',v.count+' / '+v.expected,fmt(v.gas),pct(v.change),fmt(v.wells),fmt(v.prod,2),fmt(v.cond)],v===p?'selected':'')))
  $('basis').textContent='Growth compares average gas output with the preceding calendar '+({Daily:'day',Monthly:'month',Yearly:'year'}[p.kind])+'. Missing days are excluded. Per-well output divides total reported gas by total producing well-days. A dash indicates missing data or a zero denominator.'
- $('exportStatus').textContent=''
+ clearExport()
 }
 $('cycle').onchange=report
 $('history').onclick=e=>{if(e.target.dataset.period){$('cycle').value=e.target.dataset.period;report()}}
 for(const id of ['excel','pdf'])$(id).onclick=async()=>{
  const p=summary,f=detail,h=history
  $('excel').disabled=$('pdf').disabled=true
+ clearExport()
  $('exportStatus').textContent='Preparing report…'
  try{
   const {download}=await import('./exports.mjs')
-  await download(id,p,f,h)
-  $('exportStatus').textContent=''
+  const link=await download(id,p,f,h)
+  $('exportStatus').replaceChildren('Report ready. ',link)
+  link.click()
  }catch(e){console.error(e);$('exportStatus').textContent='Could not create the file. Reload and try again.'}
  finally{$('excel').disabled=$('pdf').disabled=false}
 }
 const threshold=$('threshold'),note=$('notify')
 threshold.value=localStorage.getItem('bd-threshold')||'5%'
 let watch
-const capable='Notification' in window&&window.isSecureContext
+let capable='Notification' in window&&window.isSecureContext
 function enabled(){return capable&&Notification.permission==='granted'&&localStorage.getItem('bd-notify')==='yes'}
 function status(){
  note.disabled=!capable||Notification.permission==='denied'
@@ -124,7 +131,7 @@ export function alerts(rows,op,check=false){
   const fresh=last?list.filter(a=>a.date>last):[]
   if(fresh.length&&enabled()){
    const a=fresh[0]
-   try{new Notification('BAPEX DESK · '+fresh.length+' production alerts',{body:label(a.date)+' · '+a.name+' down '+fmt(-a.pct)+'% to '+fmt(a.gas)+' MMCFD',tag:'bapex-drops'})}catch{note.disabled=true;$('notice').textContent='Your browser only supports in-app alerts.'}
+   try{new Notification('BAPEX DESK · '+fresh.length+' production alerts',{body:label(a.date)+' · '+a.name+' down '+fmt(-a.pct)+'% to '+fmt(a.gas)+' MMCFD',tag:'bapex-drops'})}catch{capable=false;localStorage.setItem('bd-notify','no')}
   }
   if(!last||latest>last)localStorage.setItem('bd-last-seen',latest)
  }
@@ -133,6 +140,6 @@ export function alerts(rows,op,check=false){
 threshold.onchange=()=>{localStorage.setItem('bd-threshold',threshold.value);alerts(watch.rows,watch.op)}
 note.onclick=async()=>{
  if(enabled())localStorage.setItem('bd-notify','no')
- else if(await Notification.requestPermission()==='granted')localStorage.setItem('bd-notify','yes')
+ else try{if(await Notification.requestPermission()==='granted')localStorage.setItem('bd-notify','yes')}catch{capable=false}
  status()
 }

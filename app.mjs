@@ -200,7 +200,7 @@ async function sync(files){
    await save(r);last=r[0]
   }catch(e){issues.push((files?job.name:job[0])+' — '+e.message)}
   const added=map.size-count
-  status('Petrobangla  ·  '+map.size+' reports  ·  '+(added?added+' added':files?'No additions':(staticSite?'Published data loaded ':'Checked ')+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+(added&&!cloud?' · Saved in browser':'')+(issues.length?' · '+issues[0]:''))
+  status('Petrobangla  ·  '+map.size+' reports  ·  '+(added?added+' added':files?'No additions':(staticSite?'Published data loaded ':'Checked ')+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+(added&&files&&!cloud?' · Saved in browser':'')+(issues.length?' · '+issues[0]:''))
  }catch{status('Website check unavailable. Showing saved reports. Try again or import a PDF.')}
  finally{
   const selected=$('date').value

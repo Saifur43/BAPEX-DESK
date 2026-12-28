@@ -118,5 +118,6 @@ export async function download(id,p,f,h){
  const a=document.createElement('a')
  a.download='BAPEX-'+p.scope.replaceAll(' ','-')+'-'+p.key+(excel?'.xlsx':'.pdf')
  a.href=URL.createObjectURL(new Blob([bytes],{type:excel?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/pdf'}))
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ a.textContent='Download '+a.download
+ return a
 }
